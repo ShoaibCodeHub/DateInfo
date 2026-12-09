@@ -11,14 +11,21 @@
 	<title>DateInfo</title>
 <!-- Styles are here -->
 	<style>
-		#box{width: clamp(250px, 90%, 650px); background-color:#eeeeee; 
-		margin:auto; display: grid; grid-template-rows: 20vh 75vh 5vh;
-		border: 1px solid black;
+		#box{width: clamp(250px, 90%, 650px); background-color:#eeeeee; margin:auto; 
+		display: grid; grid-template-rows: 20vh 5vh 70vh 5vh;
+		box-shadow: 0px 0px 10px black;
 		}
-		#box > header{background-color:#aaaaaa;}
-		#box > header h1{font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-		text-align:center; color:#eeeeee;
+		#box > header{background-color:rgb(0,0,100);
+		display:grid; grid-template-columns: 20% 79%; justify-content: center; align-items: center;}
+		#box > header h1{font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+		text-align:center; color:rgb(255,255,255);
 		}
+		#box > header h2{font-size: clamp(1.5rem, 1rem + 1.5vw, 2rem); color:rgb(255,255,255); text-align: center;}
+		#box > nav{background-color:rgb(0,0,200);text-align: center; color:rgb(255,255,255);
+		display: grid; grid-template-rows: 100%; justify-content: center; align-items: center;}
+		#box > nav > ul { height: 100%;}
+		#box > nav > ul li {list-style: none; display: inline-block; padding: 2px; font-weight: bold;
+		font-size:clamp(1rem, 1rem + 1vh, 2rem);}
 		#box > main {overflow: auto;}
 		#box > main label{margin:5% 9% auto 9%; width: 100%; 
 		font-size:clamp(1rem, 1rem + 1.5vw, 2rem);}
@@ -38,7 +45,7 @@
 		width:100%; margin:5% 0 auto 0; font-size:clamp(1rem, 80vw,2rem); 
 		padding:10px 10px;
 		}
-		#box > footer{background-color:#aaaaaa; color:#ffffff;
+		#box > footer{background-color: rgb(0,0,100); color:#ffffff;
 		text-align:center; align-content:center; width:100%;
 		}
 </style>
@@ -48,32 +55,28 @@
 <!-- Container -->
 <div id="box">
 	<header>
+		<h2>DI</h2>
 		<h1>Date Information</h1>
 	</header>
+	<nav>
+		<ul>
+			<li>Date |</li>
+			<li>Difference</li>
+		</ul>
+	</nav>
 	<main>
-	<label> Choose one option: </label>
-	<select id="slct">
-		<option value="DatesDifference">Dates Difference</option>
-		<option value=AgeCalculaor>Age Calcuator</option>
-	</select>
-<!-- 1st program in the following div -->
-	<div id="cntr">
-	<h3>Enter 2 Dates for The Days Difference Between.</h3>
-	<input type="date" id="dt" placeholder="0000,00,00"><br>
-	<input type="date" id="dt2" placeholder="0000,00,00"><br>
-	<button id="btn" onclick='btn1()'>Click</button>
-	<div id="rslt">Result</div>
-	</div>
-<!-- 2nd Program in the following div -->
-	<div id="cntr1">
-	<h3>Enter A Date of Birth for its Information</h3>
-	<input type="date" id="dtage" placeholder="0000,00,00"><br>
-	<button id="btn" onclick='btn2()'>Click</button>
-	<div id="rslt1">Age</div>
-	</div>
+		<section id="s1">
+
+		</section>
+		<section id="s2">
+
+		</section>
+		<section id="s3">
+
+		</section>
 	</main>
 	<footer>
-		<h3>This app is developed by: ShoaibCodeHub</h3>
+		<h3>Developed by: ShoaibCodeHub</h3>
 	</footer>
 </div> <!-- div box ends here -->
 
