@@ -11,38 +11,49 @@
 	<title>DateInfo</title>
 <!-- Styles are here -->
 	<style>
-		#box{width: clamp(250px, 90%, 650px); background-color:#eeeeee; margin:auto; 
-		display: grid; grid-template-rows: 10vh 5vh 80vh 5vh;
+		:root{--fontSizeHeader: clamp(1.5rem, 2vw, 2.5rem); --fontSize:clamp(1rem,1.3vw, 2rem);}
+		#box{width: clamp(250px, 80%, 650px); background-color:#eeeeee; margin:auto; 
+		display: grid; grid-template-rows: 15vh 7vh 73vh 5vh;
 		box-shadow: 0px 0px 10px black;
 		}
 		#box > header{background-color:rgb(0,0,100); 
-		display:grid; grid-template-columns: 20% 79%; justify-content: center; }
+		display:grid; grid-template-columns: 20% 79%; place-items:center;}
 
-		#box > header h1{font-size: clamp(1rem, 1.5rem, 2rem);
+		#box > header h1{font-size: var(--fontSizeHeader);
 		text-align:center; color:rgb(255,255,255);
 		}
-		#box > header h2{font-size: clamp(1rem, 1.5rem, 2rem); background-color:rgb(255,255,0); color:rgb(0,0,255); 
-		text-align: center; align-self: center;}
+		#box > header h2{font-size: var(--fontSize); background-color:rgb(255,255,0); color:rgb(0,0,255); 
+		text-align: center; width:100%;}
 
 		#box > nav{background-color:rgb(0,0,200);text-align: center; color:rgb(255,255,255);
-		display: grid; grid-template-rows: 100%; justify-content: center; align-items: center;}
-		#box > nav > ul { height: 100%;}
-		#box > nav > ul li {list-style: none; display: inline-block; padding: 2px; font-weight: bold;
-		font-size:clamp(1rem, 1rem + 1vh, 2rem);}
-		#box > main {overflow: auto; text-align: center;}
-		#box > main input{width:80%; font-size:clamp(1rem, 1rem + 1.5vw,2rem); padding-left:10px;
-		margin-top:2.5%;}
+		display: grid; grid-template-rows: 100%; place-items: center;}
+		#box > nav > ul { height: 100%; place-items: center;}
+		#box > nav > ul li {list-style: none; display: inline-block; padding: 3px 10px ; font-weight: bold; border-radius: 5px;
+		font-size:var(--fontSize); border:1px solid white; margin-left:5px; margin-top:5%; box-shadow: 0px 0px 10px rgb(0,0,0);}
+		#box > nav > ul li:hover{background-color:rgb(255,200,0); color:rgb(0,0,200); box-shadow: none;}
+		#box > main {overflow: auto;  padding-top:5%;}
 
-		#box > main #btn{font-size:1.5rem; font-weight:bold; width:50%;
-		margin:5% 25% auto 25%;
+		#box > main > #s2 { }
+		#box > main > #s2 #lbl1 , #lbl2{font-size:var(--fontSize); font-weight: bold; text-align: left; margin-left: 10%;}
+		#box > main #s2 input{width:80%; font-size:var(--fontSize); padding-left:10px;
+		margin:2.5% 10% 2.5% 10%;}
+		
+		#box > main #btn{font-size:var(--fontSizeHeader); font-weight:bold; width:50%;
+		margin:5% 25% auto 25%; box-shadow: 0px 0px 5px black;
 		}
 		#box > main #rslt{Background-color:#0000ff; color: #ffffff;
-		width:80%; margin:5% 10% auto 10%; font-size:clamp(1rem, 1rem + 1.5vw,2rem); 
+		width:80%; margin:5% 10% auto 10%; font-size:var(--fontSize); 
 		padding:10px 10px; box-sizing: border-box;
 		}
 		#box > footer{background-color: rgb(0,0,100); color:#ffffff;
-		text-align:center; width:100%; display: grid; grid-template-rows: 100%; align-items: center;
+		text-align:center; width:100%; display: grid; grid-template-rows: 100%; place-items:center;
 		}
+		#box > footer > h3{font-size: var(--fontSize);}
+		
+		table{margin:auto; width: 80%; border:3px solid yellow; font-size:var(--fontSize);}
+		th{width: 30%; border:1px solid white; background-color: white; color:#0000ff;
+		text-align: center;}
+		td{width: 70%; border: 1px solid white; text-align:center; color:white; font-weight: bold;}
 </style>
 </head>
 
@@ -55,25 +66,23 @@
 	</header>
 	<nav>
 		<ul>
-			<li>Date |</li>
-			<li>Difference</li>
+			<li onclick="dt()">Age</li>
+			<li onclick="df()">Difference</li>
+			<li onclick="cler()">Clear</li>
 		</ul>
 	</nav>
 	<main>
-		<section id="s1">
-			<div></div>
-		</section>
 		<section id="s2">
 			<div>
-				<input type="date" id="dt1">
+				<label for="dt1" id="lbl1">Enter Age / First Date:</label>
+				<input type="date" id="dt1"><br>
+				<label for="dt1" id="lbl2">Enter 2nd Date:</label><br>
 				<input type="date" id="dt2">
-				<button id="btn">Submit</button>
+				<button id="btn" onclick="btnClick()">Submit</button>
 				<div id="rslt">Result</div>
 			</div>
 		</section>
-		<section id="s3">
-			<div></div>
-		</section>
+		
 	</main>
 	<footer>
 		<h3>Developed by: ShoaibCodeHub</h3>
@@ -82,77 +91,77 @@
 
 <!-- Javascript Starts Here -->
 <script>
+	let dt1 = document.getElementById("dt1");
+	let dt2 = document.getElementById("dt2");
 	let btn = document.getElementById("btn");
 	let rslt = document.getElementById("rslt");
-	let rslt1 = document.getElementById("rslt1");
-	let slct = document.getElementById("slct");
-	let cntr = document.getElementById("cntr");
-	let cntr1 = document.getElementById("cntr1");
+	let sction = document.getElementById('s2');
+	let lbl1 = document.getElementById('lbl1')
+	let lbl2 = document.getElementById('lbl2')
 
-//hiding 2nd div for age calculation
+	function dt (){
+		sction.style.display = "";
+		dt2.style.display = "none";
+		lbl2.innerHTML = "";
+	} // This function is for 'Date' menu
 
-cntr1.style.display="none";
+	function df (){
+		sction.style.display = "";
+		dt2.style.display = "";
+		lbl2.innerHTML = "Enter 2nd Date:";
+	} // This function is for 'Difference' menue.
 
-// function for Dates Difference
+	let tday = Date.now();
+	let tdate = new Date(tday);
+	rslt.innerHTML = tdate.toDateString();
 
-function btn1(){
-// veriables
-	 let dt = document.getElementById("dt");
-	 let dt2 = document.getElementById("dt2");
-// Getting Date input 1
-	let dateObj1 = new Date(dt.value);
-	let dtv1 = dateObj1.valueOf();
-// Getting Date input 2
-	let dateObj2 = new Date(dt2.value);
-	let dtv2 = dateObj2.valueOf();
-// Getting Difference Between 2 Dates.
+	function age (){
+		let dob = new Date(dt1.value);
+		let dob_pars = Date.parse(dob); // Date.parse converts the date into MilliSeconds.
+		let diff_Milliseconds = tday - dob_pars;
+		let year = diff_Milliseconds / 1000 / 60 / 60 / 24 /365;
+		let months = diff_Milliseconds / 1000 / 60 / 60 / 24 /30;
+		let days = diff_Milliseconds / 1000 / 60 / 60 / 24;
+		rslt.innerHTML = `
+		<table>
+			<tr><th>Years:</th> <td>${year.toFixed()}</td></tr>
+			<tr><th>Months:</th> <td >${months.toFixed()}</td></tr> 
+			<tr><th>days:</th> <td >${days.toFixed()}</td></tr>
+		</table>
+		`;
+	}
 
-	let diff1 = dtv2 - dtv1;
-	let days = diff1/1000/24/60/60+1;
-	let age = days /12 /30;
-	let fixAge = age.toFixed(0);
-
-	rslt.innerHTML = `Difference Between Two Dates is <b><p style=color:red>${days}<p></b> Days.`;
-}; // function bt1.onclick is closed here
-
-
-function btn2(){
-// veriables
-	 let dtage = document.getElementById("dtage");
-// Getting Date input 1
-	let dateObj2 = new Date(dtage.value);
-	let dtv2 = dateObj2.valueOf();
-// Getting today Date
-	let tday = new Date();
-	let tdayv = tday.valueOf();
-// Getting Difference Between 2 Dates.
-	let diff2 = tdayv - dtv2;
-	let da = diff2/1000/24/60/60+1;
-	let age2 = da /12 /30;
-	let fixAge2 = age2.toFixed(0);
-	console.log(fixAge2);
-
-// Getting Lucky Number from Date
-/*
-	let lucyDate = dtage.value;
-	let luckyDateArr = [Number(lucyDate[0]),Number(lucyDate[1]),Number(lucyDate[2]),Number(lucyDate[3]),Number(lucyDate[5]),Number(lucyDate[6]),Number(lucyDate[8]),Number(lucyDate[9])];
-	
-	console.log();
-*/
-
-	rslt1.innerHTML = `The Age is: <b style=color:red> ${fixAge2} </b> Years.`;
-}; // function Age is closed here
-
-// Applying if condition 
-slct.onchange = function (){
-if (slct.value == "DatesDifference"){
-	location.reload();
-	cntr1.style.display="none";
-} else {
-	cntr.style.display = "none";
-	cntr1.style.display = "block";
-};
-};
+	function diff (){
+		let firstDt = new Date(dt1.value);
+		let secondDt = new Date(dt2.value);
+		let first_pars = Date.parse(firstDt); // Date.parse converts the date into MilliSeconds.
+		let second_pars = Date.parse(secondDt)
+		let diff_Milliseconds = secondDt - firstDt;
+		let year = diff_Milliseconds / 1000 / 60 / 60 / 24 /365;
+		let months = diff_Milliseconds / 1000 / 60 / 60 / 24 /30;
+		let days = diff_Milliseconds / 1000 / 60 / 60 / 24;
+		rslt.innerHTML = `
+		<table>
+			<tr><th>Years:</th> <td>${year.toFixed()}</td></tr>
+			<tr><th>Months:</th><td>${months.toFixed()}</td></tr> 
+			<tr><th>days:</th> <td>${days.toFixed()}</td></tr>
+		</table>
+		`;
+	}
+	function cler(){
+		
+		sction.style.display = 'none';
+	}
+cler();
+	function btnClick(){
+		if (dt2.style.display == "none"){
+			age();
+		} else if (dt2.style.display == "" ) {
+			diff();
+		} else {
+			alert("Click on valid button 'Age' or 'Difference'.");
+		}
+	}
 </script>
 
 </body>
