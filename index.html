@@ -11,8 +11,8 @@
 	<title>DateInfo</title>
 <!-- Styles are here -->
 	<style>
-		:root{--fontSizeHeader: clamp(1.5rem, 2vw, 2.5rem); --fontSize:clamp(1rem,1.3vw, 2rem);}
-		#box{width: clamp(250px, 80%, 650px); background-color:#eeeeee; margin:auto; 
+		:root{--fontSizeHeader: clamp(2rem, 2.5vw, 3rem); --fontSize:clamp(1rem,1.3vw, 2rem);}
+		#box{width: clamp(250px, 90%, 650px); background-color:#eeeeee; margin:auto; 
 		display: grid; grid-template-rows: 15vh 7vh 73vh 5vh;
 		box-shadow: 0px 0px 10px black;
 		}
@@ -31,14 +31,16 @@
 		#box > nav > ul li {list-style: none; display: inline-block; padding: 3px 10px ; font-weight: bold; border-radius: 5px;
 		font-size:var(--fontSize); border:1px solid white; margin-left:5px; margin-top:5%; box-shadow: 0px 0px 10px rgb(0,0,0);}
 		#box > nav > ul li:hover{background-color:rgb(255,200,0); color:rgb(0,0,200); box-shadow: none;}
-		#box > main {overflow: auto;  padding-top:5%;}
+		#box > main {overflow: auto;  padding-top:5%; 
+		background-image: url(Images/bg.png); background-size: cover;}
 
 		#box > main > #s2 { }
-		#box > main > #s2 #lbl1 , #lbl2{font-size:var(--fontSize); font-weight: bold; text-align: left; margin-left: 10%;}
+		#box > main > #s2 #lbl1 , #lbl2{font-size:var(--fontSize); font-weight: bold; text-align: left; margin-left: 10%;
+		background-color: white; padding:3px 10px;}
 		#box > main #s2 input{width:80%; font-size:var(--fontSize); padding-left:10px;
 		margin:2.5% 10% 2.5% 10%;}
 		
-		#box > main #btn{font-size:var(--fontSizeHeader); font-weight:bold; width:50%;
+		#box > main #btn{font-size:var(--fontSize); font-weight:bold; width:50%;
 		margin:5% 25% auto 25%; box-shadow: 0px 0px 5px black;
 		}
 		#box > main #rslt{Background-color:#0000ff; color: #ffffff;
@@ -54,6 +56,10 @@
 		th{width: 30%; border:1px solid white; background-color: white; color:#0000ff;
 		text-align: center;}
 		td{width: 70%; border: 1px solid white; text-align:center; color:white; font-weight: bold;}
+		#box main > #wh{background-color:white; color: black; padding:5px 20px;
+		position: fixed; bottom: 5%;  text-align: center; margin:auto; border-top-right-radius: 20px;}
+		#box main > #info{width: 60%; margin-left: 20%; background-color: rgba(255,255,255,0.8); text-align: justify;
+		padding: 20px 20px; font-size: var(--fontSizeHeader); color:#0000ff; border:1px solid black;}
 </style>
 </head>
 
@@ -72,6 +78,9 @@
 		</ul>
 	</nav>
 	<main>
+		<div id="info" >
+			Calculate the age by your date of birth and calculate the difference between two dates. This app will show you 'Years', 'Months' and 'Days'.
+		</div>
 		<section id="s2">
 			<div>
 				<label for="dt1" id="lbl1">Enter Age / First Date:</label>
@@ -80,9 +89,10 @@
 				<input type="date" id="dt2">
 				<button id="btn" onclick="btnClick()">Submit</button>
 				<div id="rslt">Result</div>
+				
 			</div>
 		</section>
-		
+		<label id="wh">Window Dimensions</label>
 	</main>
 	<footer>
 		<h3>Developed by: ShoaibCodeHub</h3>
@@ -96,24 +106,34 @@
 	let btn = document.getElementById("btn");
 	let rslt = document.getElementById("rslt");
 	let sction = document.getElementById('s2');
-	let lbl1 = document.getElementById('lbl1')
-	let lbl2 = document.getElementById('lbl2')
+	let lbl1 = document.getElementById('lbl1');
+	let lbl2 = document.getElementById('lbl2');
+	let winDimension = document.getElementById('wh');
+	let mainText = document.getElementById('info');
 
 	function dt (){
 		sction.style.display = "";
 		dt2.style.display = "none";
 		lbl2.innerHTML = "";
+		lbl2.style.backgroundColor = "rgba(255,255,255,0)";
+		mainText.style.display = "none"
 	} // This function is for 'Date' menu
 
 	function df (){
 		sction.style.display = "";
 		dt2.style.display = "";
 		lbl2.innerHTML = "Enter 2nd Date:";
+		lbl2.style.backgroundColor = "rgba(255,255,255,1)";
+		mainText.style.display = "none"
 	} // This function is for 'Difference' menue.
 
+	function t_date(){
 	let tday = Date.now();
 	let tdate = new Date(tday);
-	rslt.innerHTML = tdate.toDateString();
+	rslt.innerHTML = `Today is: ${tdate.toDateString()}`;
+	rslt.style.textAlign = 'center';
+	} // this function load current date.
+	t_date();
 
 	function age (){
 		let dob = new Date(dt1.value);
@@ -151,6 +171,7 @@
 	function cler(){
 		
 		sction.style.display = 'none';
+		mainText.style.display = "";
 	}
 cler();
 	function btnClick(){
@@ -162,6 +183,11 @@ cler();
 			alert("Click on valid button 'Age' or 'Difference'.");
 		}
 	}
+	function winDim (){
+		let wDim = `W: ${window.innerWidth} - H: ${window.innerHeight}`;
+		winDimension.innerHTML = wDim;
+	} // window dimension calculator function ends here.
+	winDim();
 </script>
 
 </body>
